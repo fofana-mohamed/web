@@ -1,0 +1,1220 @@
+openapi: 3.0.3
+info:
+  title: SanteLog API
+  description: Healthcare management REST API for SanteLog
+  version: 0.0.1-SNAPSHOT
+  contact:
+    name: SanteLog Team
+
+servers:
+  - url: /api/v1
+
+tags:
+  - name: Users
+    description: User management
+  - name: Patients
+    description: Patient records
+  - name: Appointments
+    description: Appointment scheduling
+  - name: Messages
+    description: Messaging between users
+  - name: MedicalRecords
+    description: Patient medical records
+  - name: Prescriptions
+    description: Prescription management
+  - name: ClinicalNotes
+    description: Doctor clinical notes
+  - name: CheckIns
+    description: Front desk check-in workflow
+  - name: Invoices
+    description: Billing and payments
+
+paths:
+  # ── Users ──────────────────────────────────────────────
+  /users:
+    get:
+      tags: [Users]
+      operationId: getUsersByRole
+      summary: Get users filtered by role
+      parameters:
+        - name: role
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Role'
+      responses:
+        '200':
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+
+  /users/{id}:
+    get:
+      tags: [Users]
+      operationId: getUserById
+      summary: Get a user by ID
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ── Patients ───────────────────────────────────────────
+  /patients:
+    get:
+      tags: [Patients]
+      operationId: getAllPatients
+      summary: Get all patients
+      responses:
+        '200':
+          description: List of patients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+    post:
+      tags: [Patients]
+      operationId: registerPatient
+      summary: Register a new patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientRegistration'
+      responses:
+        '201':
+          description: Patient created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+
+  /patients/{id}:
+    get:
+      tags: [Patients]
+      operationId: getPatientById
+      summary: Get a patient by ID
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Patient found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [Patients]
+      operationId: updatePatient
+      summary: Update a patient record
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientUpdate'
+      responses:
+        '200':
+          description: Patient updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /patients/by-user/{userId}:
+    get:
+      tags: [Patients]
+      operationId: getPatientByUserId
+      summary: Get patient record by user ID
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Patient found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /patients/search:
+    get:
+      tags: [Patients]
+      operationId: searchPatients
+      summary: Search patients by name, email, or phone
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Matching patients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+
+  # ── Appointments ───────────────────────────────────────
+  /appointments:
+    get:
+      tags: [Appointments]
+      operationId: getAppointments
+      summary: Get appointments with optional filters
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: List of appointments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appointment'
+    post:
+      tags: [Appointments]
+      operationId: createAppointment
+      summary: Create a new appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreate'
+      responses:
+        '201':
+          description: Appointment created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+
+  /appointments/today:
+    get:
+      tags: [Appointments]
+      operationId: getTodaysAppointments
+      summary: Get all appointments for today
+      responses:
+        '200':
+          description: Today's appointments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appointment'
+
+  /appointments/{id}/status:
+    patch:
+      tags: [Appointments]
+      operationId: updateAppointmentStatus
+      summary: Update appointment status
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentStatusUpdate'
+      responses:
+        '200':
+          description: Appointment updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ── Messages ───────────────────────────────────────────
+  /message-threads:
+    get:
+      tags: [Messages]
+      operationId: getThreadsForUser
+      summary: Get message threads for a user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of message threads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MessageThread'
+
+  /messages:
+    get:
+      tags: [Messages]
+      operationId: getMessagesByThread
+      summary: Get messages in a thread
+      parameters:
+        - name: threadId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Message'
+    post:
+      tags: [Messages]
+      operationId: sendMessage
+      summary: Send a new message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageCreate'
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+
+  /messages/unread-count:
+    get:
+      tags: [Messages]
+      operationId: getUnreadCount
+      summary: Get total unread message count for a user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Unread count
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+
+  # ── Medical Records ────────────────────────────────────
+  /medical-records:
+    get:
+      tags: [MedicalRecords]
+      operationId: getMedicalRecords
+      summary: Get medical records for a patient, optionally filtered by category
+      parameters:
+        - name: patientId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            $ref: '#/components/schemas/RecordCategory'
+      responses:
+        '200':
+          description: List of medical records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MedicalRecord'
+
+  # ── Prescriptions ──────────────────────────────────────
+  /prescriptions:
+    get:
+      tags: [Prescriptions]
+      operationId: getPrescriptionsByPatient
+      summary: Get prescriptions for a patient
+      parameters:
+        - name: patientId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of prescriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Prescription'
+
+  /prescriptions/{id}/refill-request:
+    post:
+      tags: [Prescriptions]
+      operationId: requestRefill
+      summary: Request a prescription refill
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Refill requested
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prescription'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /prescriptions/{id}/refill-approve:
+    post:
+      tags: [Prescriptions]
+      operationId: approveRefill
+      summary: Approve a prescription refill
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Refill approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prescription'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ── Clinical Notes ─────────────────────────────────────
+  /clinical-notes:
+    get:
+      tags: [ClinicalNotes]
+      operationId: getClinicalNotes
+      summary: Get clinical notes filtered by doctor or patient
+      parameters:
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+        - name: patientId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of clinical notes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClinicalNote'
+    post:
+      tags: [ClinicalNotes]
+      operationId: createClinicalNote
+      summary: Create a new clinical note
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClinicalNoteCreate'
+      responses:
+        '201':
+          description: Note created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicalNote'
+
+  /clinical-notes/{id}/sign:
+    post:
+      tags: [ClinicalNotes]
+      operationId: signClinicalNote
+      summary: Sign a clinical note
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Note signed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicalNote'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ── Check-Ins ──────────────────────────────────────────
+  /checkins:
+    post:
+      tags: [CheckIns]
+      operationId: createCheckin
+      summary: Create a new check-in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInCreate'
+      responses:
+        '201':
+          description: Check-in created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckIn'
+
+  /checkins/today:
+    get:
+      tags: [CheckIns]
+      operationId: getTodaysCheckins
+      summary: Get all check-ins for today
+      responses:
+        '200':
+          description: Today's check-ins
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CheckIn'
+
+  /checkins/{id}/status:
+    patch:
+      tags: [CheckIns]
+      operationId: updateCheckinStatus
+      summary: Update check-in status
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInStatusUpdate'
+      responses:
+        '200':
+          description: Check-in updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ── Invoices ───────────────────────────────────────────
+  /invoices:
+    get:
+      tags: [Invoices]
+      operationId: getInvoicesByPatient
+      summary: Get invoices for a patient
+      parameters:
+        - name: patientId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Invoice'
+
+  /invoices/{id}/pay:
+    post:
+      tags: [Invoices]
+      operationId: payInvoice
+      summary: Pay an invoice
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+      responses:
+        '200':
+          description: Invoice paid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /invoices/outstanding-balance:
+    get:
+      tags: [Invoices]
+      operationId: getOutstandingBalance
+      summary: Get outstanding balance for a patient
+      parameters:
+        - name: patientId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Outstanding balance
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  balance:
+                    type: number
+                    format: double
+
+# ═══════════════════════════════════════════════════════════
+# Components
+# ═══════════════════════════════════════════════════════════
+components:
+
+  parameters:
+    IdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+
+    # ── Enums ──────────────────────────────────────────────
+    Role:
+      type: string
+      enum: [patient, doctor, frontdesk]
+
+    AppointmentStatus:
+      type: string
+      enum: [scheduled, checked-in, in-progress, completed, cancelled, no-show]
+
+    MessageStatus:
+      type: string
+      enum: [sent, delivered, read]
+
+    PrescriptionStatus:
+      type: string
+      enum: [active, expired, refill-requested, refill-approved, discontinued]
+
+    CheckInStatus:
+      type: string
+      enum: [waiting, checked-in, in-room, with-doctor, check-out, completed]
+
+    PaymentStatus:
+      type: string
+      enum: [pending, paid, overdue]
+
+    PaymentType:
+      type: string
+      enum: [service, no-show-penalty]
+
+    RecordCategory:
+      type: string
+      enum: [lab-results, imaging, immunizations, allergies, vitals, procedures]
+
+    ClinicalNoteType:
+      type: string
+      enum: [soap, progress, procedure]
+
+    # ── Common ─────────────────────────────────────────────
+    Address:
+      type: object
+      required: [street, city, state, zip]
+      properties:
+        street:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zip:
+          type: string
+
+    TimeSlot:
+      type: object
+      required: [start, end]
+      properties:
+        start:
+          type: string
+        end:
+          type: string
+
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+        code:
+          type: integer
+
+    # ── Users ──────────────────────────────────────────────
+    User:
+      type: object
+      required: [id, firstName, lastName, email, role]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        avatar:
+          type: string
+        phone:
+          type: string
+        specialty:
+          type: string
+          description: Populated when role is doctor
+        department:
+          type: string
+          description: Populated when role is doctor or frontdesk
+        npi:
+          type: string
+          description: Populated when role is doctor
+
+    # ── Patients ───────────────────────────────────────────
+    EmergencyContact:
+      type: object
+      required: [name, relationship, phone]
+      properties:
+        name:
+          type: string
+        relationship:
+          type: string
+        phone:
+          type: string
+
+    Insurance:
+      type: object
+      required: [provider, planName, memberId, groupNumber]
+      properties:
+        provider:
+          type: string
+        planName:
+          type: string
+        memberId:
+          type: string
+        groupNumber:
+          type: string
+
+    Patient:
+      type: object
+      required: [id, userId, firstName, lastName, dateOfBirth, gender, phone, email, address, emergencyContact, insurance, primaryDoctorId, allergies, conditions, registeredDate]
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        emergencyContact:
+          $ref: '#/components/schemas/EmergencyContact'
+        insurance:
+          $ref: '#/components/schemas/Insurance'
+        primaryDoctorId:
+          type: string
+        bloodType:
+          type: string
+        allergies:
+          type: array
+          items:
+            type: string
+        conditions:
+          type: array
+          items:
+            type: string
+        registeredDate:
+          type: string
+          format: date
+
+    PatientRegistration:
+      type: object
+      required: [userId, firstName, lastName, dateOfBirth, gender, phone, email, address, emergencyContact, insurance, primaryDoctorId, allergies, conditions, registeredDate]
+      properties:
+        userId:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        emergencyContact:
+          $ref: '#/components/schemas/EmergencyContact'
+        insurance:
+          $ref: '#/components/schemas/Insurance'
+        primaryDoctorId:
+          type: string
+        bloodType:
+          type: string
+        allergies:
+          type: array
+          items:
+            type: string
+        conditions:
+          type: array
+          items:
+            type: string
+        registeredDate:
+          type: string
+          format: date
+
+    PatientUpdate:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        emergencyContact:
+          $ref: '#/components/schemas/EmergencyContact'
+        insurance:
+          $ref: '#/components/schemas/Insurance'
+        primaryDoctorId:
+          type: string
+        bloodType:
+          type: string
+        allergies:
+          type: array
+          items:
+            type: string
+        conditions:
+          type: array
+          items:
+            type: string
+
+    # ── Appointments ───────────────────────────────────────
+    Appointment:
+      type: object
+      required: [id, patientId, doctorId, date, time, type, status, reason, location]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        date:
+          type: string
+          format: date
+        time:
+          $ref: '#/components/schemas/TimeSlot'
+        type:
+          type: string
+        status:
+          $ref: '#/components/schemas/AppointmentStatus'
+        reason:
+          type: string
+        notes:
+          type: string
+        location:
+          type: string
+
+    AppointmentCreate:
+      type: object
+      required: [patientId, doctorId, date, time, type, status, reason, location]
+      properties:
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        date:
+          type: string
+          format: date
+        time:
+          $ref: '#/components/schemas/TimeSlot'
+        type:
+          type: string
+        status:
+          $ref: '#/components/schemas/AppointmentStatus'
+        reason:
+          type: string
+        notes:
+          type: string
+        location:
+          type: string
+
+    AppointmentStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/AppointmentStatus'
+
+    # ── Messages ───────────────────────────────────────────
+    MessageThread:
+      type: object
+      required: [id, participantIds, subject, lastMessage, lastMessageTime, unreadCount]
+      properties:
+        id:
+          type: string
+        participantIds:
+          type: array
+          items:
+            type: string
+        subject:
+          type: string
+        lastMessage:
+          type: string
+        lastMessageTime:
+          type: string
+          format: date-time
+        unreadCount:
+          type: integer
+
+    Message:
+      type: object
+      required: [id, threadId, senderId, receiverId, content, timestamp, status]
+      properties:
+        id:
+          type: string
+        threadId:
+          type: string
+        senderId:
+          type: string
+        receiverId:
+          type: string
+        content:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/MessageStatus'
+        attachments:
+          type: array
+          items:
+            type: string
+
+    MessageCreate:
+      type: object
+      required: [threadId, senderId, receiverId, content, timestamp]
+      properties:
+        threadId:
+          type: string
+        senderId:
+          type: string
+        receiverId:
+          type: string
+        content:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        attachments:
+          type: array
+          items:
+            type: string
+
+    # ── Medical Records ────────────────────────────────────
+    MedicalRecord:
+      type: object
+      required: [id, patientId, category, title, date, provider, summary, details]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        category:
+          $ref: '#/components/schemas/RecordCategory'
+        title:
+          type: string
+        date:
+          type: string
+          format: date
+        provider:
+          type: string
+        summary:
+          type: string
+        details:
+          type: object
+          additionalProperties:
+            type: string
+        attachments:
+          type: array
+          items:
+            type: string
+
+    # ── Prescriptions ──────────────────────────────────────
+    Prescription:
+      type: object
+      required: [id, patientId, doctorId, medication, dosage, frequency, startDate, endDate, refillsRemaining, status, pharmacy, instructions]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        medication:
+          type: string
+        dosage:
+          type: string
+        frequency:
+          type: string
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        refillsRemaining:
+          type: integer
+        status:
+          $ref: '#/components/schemas/PrescriptionStatus'
+        pharmacy:
+          type: string
+        instructions:
+          type: string
+
+    # ── Clinical Notes ─────────────────────────────────────
+    SOAPNote:
+      type: object
+      required: [subjective, objective, assessment, plan]
+      properties:
+        subjective:
+          type: string
+        objective:
+          type: string
+        assessment:
+          type: string
+        plan:
+          type: string
+
+    ClinicalNote:
+      type: object
+      required: [id, patientId, doctorId, date, type, title, content, signed]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        appointmentId:
+          type: string
+        date:
+          type: string
+          format: date
+        type:
+          $ref: '#/components/schemas/ClinicalNoteType'
+        title:
+          type: string
+        content:
+          $ref: '#/components/schemas/SOAPNote'
+        signed:
+          type: boolean
+
+    ClinicalNoteCreate:
+      type: object
+      required: [patientId, doctorId, date, type, title, content, signed]
+      properties:
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        appointmentId:
+          type: string
+        date:
+          type: string
+          format: date
+        type:
+          $ref: '#/components/schemas/ClinicalNoteType'
+        title:
+          type: string
+        content:
+          $ref: '#/components/schemas/SOAPNote'
+        signed:
+          type: boolean
+
+    # ── Check-Ins ──────────────────────────────────────────
+    CheckIn:
+      type: object
+      required: [id, appointmentId, patientId, status]
+      properties:
+        id:
+          type: string
+        appointmentId:
+          type: string
+        patientId:
+          type: string
+        status:
+          $ref: '#/components/schemas/CheckInStatus'
+        arrivalTime:
+          type: string
+          format: date-time
+        checkInTime:
+          type: string
+          format: date-time
+        roomNumber:
+          type: string
+        notes:
+          type: string
+
+    CheckInCreate:
+      type: object
+      required: [appointmentId, patientId, status]
+      properties:
+        appointmentId:
+          type: string
+        patientId:
+          type: string
+        status:
+          $ref: '#/components/schemas/CheckInStatus'
+        arrivalTime:
+          type: string
+          format: date-time
+        checkInTime:
+          type: string
+          format: date-time
+        roomNumber:
+          type: string
+        notes:
+          type: string
+
+    CheckInStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/CheckInStatus'
+        roomNumber:
+          type: string
+        checkInTime:
+          type: string
+          format: date-time
+        notes:
+          type: string
+
+    # ── Invoices ───────────────────────────────────────────
+    Invoice:
+      type: object
+      required: [id, patientId, appointmentId, type, description, date, amount, status]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        appointmentId:
+          type: string
+        type:
+          $ref: '#/components/schemas/PaymentType'
+        description:
+          type: string
+        date:
+          type: string
+          format: date
+        amount:
+          type: number
+          format: double
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+        paidDate:
+          type: string
+          format: date
+        paymentMethod:
+          type: string
+
+    PaymentRequest:
+      type: object
+      required: [paymentMethod]
+      properties:
+        paymentMethod:
+          type: string
