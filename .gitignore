@@ -34,14 +34,7 @@ build/
 
 ### Node / React ###
 **/node_modules/
-santelog-ui-web/node_modules/
 
 ### macOS ###
 .DS_Store
-
-
-### Generated sources ###
-**/target/
-/santelog-ui-web/node_modules/
-/santelog-ui-web/target/
-/santelog-ui-web/build/
+santelog-ui-web/package-lock.json

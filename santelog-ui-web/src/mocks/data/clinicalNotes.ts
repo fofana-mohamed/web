@@ -1,0 +1,67 @@
+import { ClinicalNote } from '../../models';
+
+export const clinicalNotes: ClinicalNote[] = [
+  {
+    id: 'cn-1',
+    patientId: 'pat-1',
+    doctorId: 'usr-d1',
+    appointmentId: 'apt-4',
+    date: '2026-02-20',
+    type: 'soap',
+    title: 'Medication Review - Hypertension',
+    content: {
+      subjective: 'Patient reports occasional dizziness in the mornings after taking Lisinopril on empty stomach. No headaches, chest pain, or visual changes. Adherent to medication otherwise.',
+      objective: 'BP 138/88 mmHg. HR 72 bpm. No edema. Lungs clear. Heart regular rate and rhythm.',
+      assessment: 'Hypertension, currently suboptimally controlled. Likely orthostatic component contributing to dizziness.',
+      plan: 'Advised taking Lisinopril with breakfast. Increase to 20mg if BP not at goal in 2 weeks. Follow up in 2 weeks. Continue home BP monitoring.',
+    },
+    signed: true,
+  },
+  {
+    id: 'cn-2',
+    patientId: 'pat-2',
+    doctorId: 'usr-d1',
+    appointmentId: 'apt-5',
+    date: '2026-02-15',
+    type: 'soap',
+    title: 'HbA1c Review - Diabetes Management',
+    content: {
+      subjective: 'Patient reports improved dietary adherence. Walking 30 minutes daily. No hypoglycemic episodes. Occasional tingling in feet.',
+      objective: 'HbA1c 6.8% (down from 7.2%). Fasting glucose 118 mg/dL. BMI 27.2. Foot exam: intact sensation, no ulcers.',
+      assessment: 'Type 2 diabetes mellitus with improving glycemic control. Peripheral neuropathy screening negative.',
+      plan: 'Continue Metformin 500mg BID. Continue lifestyle modifications. Repeat HbA1c in 3 months. Annual eye exam due.',
+    },
+    signed: true,
+  },
+  {
+    id: 'cn-3',
+    patientId: 'pat-3',
+    doctorId: 'usr-d2',
+    appointmentId: 'apt-7',
+    date: '2026-01-28',
+    type: 'soap',
+    title: 'Anxiety Management Follow-up',
+    content: {
+      subjective: 'Patient reports feeling significantly better since starting Sertraline. Sleep improved. Occasional mild anxiety in social situations but manageable. No side effects.',
+      objective: 'GAD-7 score: 6 (mild, down from 14). PHQ-9 score: 4 (minimal). Vital signs within normal limits.',
+      assessment: 'Generalized anxiety disorder, well-controlled on current medication.',
+      plan: 'Continue Sertraline 50mg daily. Continue therapy sessions. Follow up in 3 months or sooner if symptoms worsen.',
+    },
+    signed: true,
+  },
+  {
+    id: 'cn-4',
+    patientId: 'pat-1',
+    doctorId: 'usr-d1',
+    date: '2026-01-05',
+    type: 'soap',
+    title: 'Annual Physical Exam',
+    content: {
+      subjective: 'Patient presents for annual physical. No new complaints. Asthma well-controlled with PRN albuterol. Hypertension managed with Lisinopril.',
+      objective: 'BP 134/86 mmHg. HR 70 bpm. BMI 25.1. Lungs clear. Heart RRR. Abdomen soft, non-tender. Skin exam normal.',
+      assessment: 'Hypertension, controlled. Asthma, well-controlled. Due for routine labs and immunizations.',
+      plan: 'Order CBC, CMP, lipid panel. Flu vaccine administered. Continue current medications. Follow up for lab review.',
+    },
+    signed: true,
+  },
+];
