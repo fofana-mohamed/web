@@ -6,8 +6,8 @@ import {
 import { ExpandMore } from '@mui/icons-material';
 import { useAuth } from '../../context/AuthContext';
 import { MedicalRecord, RecordCategory } from '../../models';
-import { getRecordsByPatient } from '../../mocks/services/medicalRecordService';
-import { getPatientByUserId } from '../../mocks/services/patientService';
+import { getRecordsByPatient } from '../../services/medicalRecordService';
+import { getPatientByUserId } from '../../services/patientService';
 import { EmptyState } from '../../components/common';
 
 const categoryLabels: Record<RecordCategory, string> = {

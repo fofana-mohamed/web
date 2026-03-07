@@ -3,8 +3,8 @@ import { Typography, Grid, Card, CardContent, Box, CircularProgress, List, ListI
 import { People, EventNote, CheckCircle, Schedule } from '@mui/icons-material';
 import { useAuth } from '../../context/AuthContext';
 import { Appointment } from '../../models';
-import { getAppointmentsByDoctor } from '../../mocks/services/appointmentService';
-import { getPatientById } from '../../mocks/services/patientService';
+import { getAppointmentsByDoctor } from '../../services/appointmentService';
+import { getPatientById } from '../../services/patientService';
 import { StatusChip } from '../../components/common';
 
 const DoctorDashboard: React.FC = () => {

@@ -5,7 +5,7 @@ import {
 } from '@mui/material';
 import { Search } from '@mui/icons-material';
 import { Patient } from '../../models';
-import { searchPatients } from '../../mocks/services/patientService';
+import { searchPatients } from '../../services/patientService';
 import { EmptyState } from '../../components/common';
 
 const FrontDeskPatientLookup: React.FC = () => {

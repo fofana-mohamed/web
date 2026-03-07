@@ -5,8 +5,8 @@ import {
 } from '@mui/material';
 import { useAuth } from '../../context/AuthContext';
 import { MessageThread } from '../../models';
-import { getThreadsForUser } from '../../mocks/services/messageService';
-import { getUserById } from '../../mocks/services/userService';
+import { getThreadsForUser } from '../../services/messageService';
+import { getUserById } from '../../services/userService';
 import { ConversationThread, EmptyState } from '../../components/common';
 
 const DoctorMessages: React.FC = () => {

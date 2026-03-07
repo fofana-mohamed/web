@@ -4,10 +4,10 @@ import { CalendarMonth, Message, Medication, FolderShared, Payment } from '@mui/
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Appointment, Patient } from '../../models';
-import { getAppointmentsByPatient } from '../../mocks/services/appointmentService';
-import { getPatientByUserId } from '../../mocks/services/patientService';
-import { getUnreadCount } from '../../mocks/services/messageService';
-import { getOutstandingBalance } from '../../mocks/services/paymentService';
+import { getAppointmentsByPatient } from '../../services/appointmentService';
+import { getPatientByUserId } from '../../services/patientService';
+import { getUnreadCount } from '../../services/messageService';
+import { getOutstandingBalance } from '../../services/paymentService';
 import { AppointmentCard } from '../../components/common';
 
 const PatientDashboard: React.FC = () => {

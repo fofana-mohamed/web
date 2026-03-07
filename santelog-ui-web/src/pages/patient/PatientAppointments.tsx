@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Typography, Box, Tabs, Tab, CircularProgress, Grid } from '@mui/material';
 import { useAuth } from '../../context/AuthContext';
 import { Appointment } from '../../models';
-import { getAppointmentsByPatient } from '../../mocks/services/appointmentService';
-import { getPatientByUserId } from '../../mocks/services/patientService';
-import { getUserById } from '../../mocks/services/userService';
+import { getAppointmentsByPatient } from '../../services/appointmentService';
+import { getPatientByUserId } from '../../services/patientService';
+import { getUserById } from '../../services/userService';
 import { AppointmentCard, EmptyState } from '../../components/common';
 
 const PatientAppointments: React.FC = () => {

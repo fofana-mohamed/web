@@ -4,16 +4,15 @@ import {
   FormControl, InputLabel, Select, MenuItem, CircularProgress,
   Snackbar, Alert, Paper,
 } from '@mui/material';
-import { Patient, Appointment } from '../../models';
-import { getAllPatients } from '../../mocks/services/patientService';
-import { createAppointment, getAppointmentsByDate } from '../../mocks/services/appointmentService';
-import { allUsers } from '../../mocks/data';
+import { Patient, Appointment, User } from '../../models';
+import { getAllPatients } from '../../services/patientService';
+import { createAppointment, getAppointmentsByDate } from '../../services/appointmentService';
+import { getUsersByRole } from '../../services/userService';
 import { AppointmentCard } from '../../components/common';
-
-const doctors = allUsers.filter((u) => u.role === 'doctor');
 
 const FrontDeskScheduling: React.FC = () => {
   const [patients, setPatients] = useState<Patient[]>([]);
+  const [doctors, setDoctors] = useState<User[]>([]);
   const [selectedDate, setSelectedDate] = useState('2026-03-02');
   const [dayAppointments, setDayAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,9 +29,10 @@ const FrontDeskScheduling: React.FC = () => {
   });
 
   useEffect(() => {
-    Promise.all([getAllPatients(), getAppointmentsByDate(selectedDate)]).then(([pats, apts]) => {
+    Promise.all([getAllPatients(), getAppointmentsByDate(selectedDate), getUsersByRole('doctor')]).then(([pats, apts, docs]) => {
       setPatients(pats);
       setDayAppointments(apts);
+      setDoctors(docs);
       setLoading(false);
     });
   }, [selectedDate]);

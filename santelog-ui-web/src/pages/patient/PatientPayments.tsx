@@ -7,8 +7,8 @@ import {
 import { Payment, Receipt, CheckCircle } from '@mui/icons-material';
 import { useAuth } from '../../context/AuthContext';
 import { Invoice } from '../../models';
-import { getInvoicesByPatient, getOutstandingBalance, payInvoice } from '../../mocks/services/paymentService';
-import { getPatientByUserId } from '../../mocks/services/patientService';
+import { getInvoicesByPatient, getOutstandingBalance, payInvoice } from '../../services/paymentService';
+import { getPatientByUserId } from '../../services/patientService';
 import { StatusChip, PaymentConfirmDialog } from '../../components/common';
 
 const PatientPayments: React.FC = () => {

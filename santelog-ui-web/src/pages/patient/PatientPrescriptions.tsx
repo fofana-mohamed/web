@@ -6,8 +6,8 @@ import {
 import { QrCode2 } from '@mui/icons-material';
 import { useAuth } from '../../context/AuthContext';
 import { Prescription } from '../../models';
-import { getPrescriptionsByPatient, requestRefill } from '../../mocks/services/prescriptionService';
-import { getPatientByUserId } from '../../mocks/services/patientService';
+import { getPrescriptionsByPatient, requestRefill } from '../../services/prescriptionService';
+import { getPatientByUserId } from '../../services/patientService';
 import { StatusChip, EmptyState, PrescriptionQRDialog } from '../../components/common';
 
 const PatientPrescriptions: React.FC = () => {

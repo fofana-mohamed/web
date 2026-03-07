@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Typography, Grid, Card, CardContent, Box, CircularProgress } from '@mui/material';
 import { HowToReg, Schedule, People, CheckCircle } from '@mui/icons-material';
 import { Appointment, CheckIn } from '../../models';
-import { getTodaysAppointments } from '../../mocks/services/appointmentService';
-import { getTodaysCheckins } from '../../mocks/services/checkinService';
-import { getAllPatients } from '../../mocks/services/patientService';
+import { getTodaysAppointments } from '../../services/appointmentService';
+import { getTodaysCheckins } from '../../services/checkinService';
+import { getAllPatients } from '../../services/patientService';
 
 const FrontDeskDashboard: React.FC = () => {
   const [appointments, setAppointments] = useState<Appointment[]>([]);

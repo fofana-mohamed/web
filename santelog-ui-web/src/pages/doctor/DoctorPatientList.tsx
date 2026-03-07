@@ -5,7 +5,7 @@ import {
 import { Search } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { Patient } from '../../models';
-import { getAllPatients } from '../../mocks/services/patientService';
+import { getAllPatients } from '../../services/patientService';
 import { PatientSummaryCard, EmptyState } from '../../components/common';
 
 const DoctorPatientList: React.FC = () => {

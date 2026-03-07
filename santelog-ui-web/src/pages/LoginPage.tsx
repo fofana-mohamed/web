@@ -15,7 +15,7 @@ import { useNavigate } from 'react-router-dom';
 import { RoleSelector } from '../components/common';
 import { useAuth } from '../context/AuthContext';
 import { Role, User } from '../models';
-import { getUsersByRole } from '../mocks/services/userService';
+import { getUsersByRole } from '../services/userService';
 
 const LoginPage: React.FC = () => {
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);

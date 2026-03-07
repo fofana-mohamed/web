@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Typography, Box, Stepper, Step, StepLabel, TextField, Button,
   Card, CardContent, Grid, FormControl, InputLabel, Select, MenuItem,
   Snackbar, Alert,
 } from '@mui/material';
-import { registerPatient } from '../../mocks/services/patientService';
-import { allUsers } from '../../mocks/data';
+import { registerPatient } from '../../services/patientService';
+import { getUsersByRole } from '../../services/userService';
+import { User } from '../../models';
 
-const doctors = allUsers.filter((u) => u.role === 'doctor');
 const steps = ['Personal Info', 'Contact & Address', 'Insurance & Emergency', 'Review & Submit'];
 
 const initialForm = {
@@ -22,8 +22,13 @@ const initialForm = {
 const FrontDeskPatientRegister: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
   const [form, setForm] = useState(initialForm);
+  const [doctors, setDoctors] = useState<User[]>([]);
   const [snackbar, setSnackbar] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    getUsersByRole('doctor').then(setDoctors);
+  }, []);
 
   const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [field]: e.target.value });

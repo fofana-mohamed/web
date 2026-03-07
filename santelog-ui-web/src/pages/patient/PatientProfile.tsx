@@ -5,7 +5,7 @@ import {
 } from '@mui/material';
 import { useAuth } from '../../context/AuthContext';
 import { Patient } from '../../models';
-import { getPatientByUserId, updatePatient } from '../../mocks/services/patientService';
+import { getPatientByUserId, updatePatient } from '../../services/patientService';
 
 const PatientProfile: React.FC = () => {
   const { user } = useAuth();

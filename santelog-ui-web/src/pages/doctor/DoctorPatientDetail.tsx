@@ -7,11 +7,11 @@ import {
 import { QrCode2 } from '@mui/icons-material';
 import { useParams } from 'react-router-dom';
 import { Patient, Appointment, Prescription, MedicalRecord, ClinicalNote } from '../../models';
-import { getPatientById } from '../../mocks/services/patientService';
-import { getAppointmentsByPatient } from '../../mocks/services/appointmentService';
-import { getPrescriptionsByPatient } from '../../mocks/services/prescriptionService';
-import { getRecordsByPatient } from '../../mocks/services/medicalRecordService';
-import { getNotesByPatient } from '../../mocks/services/clinicalNoteService';
+import { getPatientById } from '../../services/patientService';
+import { getAppointmentsByPatient } from '../../services/appointmentService';
+import { getPrescriptionsByPatient } from '../../services/prescriptionService';
+import { getRecordsByPatient } from '../../services/medicalRecordService';
+import { getNotesByPatient } from '../../services/clinicalNoteService';
 import { StatusChip, PrescriptionQRDialog } from '../../components/common';
 
 const DoctorPatientDetail: React.FC = () => {

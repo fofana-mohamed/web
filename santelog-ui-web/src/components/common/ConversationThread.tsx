@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Box, TextField, IconButton, Typography, CircularProgress } from '@mui/material';
 import { Send } from '@mui/icons-material';
 import { Message } from '../../models';
-import { getMessagesByThread, sendMessage } from '../../mocks/services/messageService';
-import { getUserById } from '../../mocks/services/userService';
+import { getMessagesByThread, sendMessage } from '../../services/messageService';
+import { getUserById } from '../../services/userService';
 import MessageBubble from './MessageBubble';
 
 interface ConversationThreadProps {

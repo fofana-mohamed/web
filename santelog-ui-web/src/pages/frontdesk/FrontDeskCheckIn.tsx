@@ -4,9 +4,9 @@ import {
   TableHead, TableRow, Paper, Button, CircularProgress,
 } from '@mui/material';
 import { CheckIn, CheckInStatus, Appointment } from '../../models';
-import { getTodaysCheckins, updateCheckinStatus } from '../../mocks/services/checkinService';
-import { getTodaysAppointments } from '../../mocks/services/appointmentService';
-import { getPatientById } from '../../mocks/services/patientService';
+import { getTodaysCheckins, updateCheckinStatus } from '../../services/checkinService';
+import { getTodaysAppointments } from '../../services/appointmentService';
+import { getPatientById } from '../../services/patientService';
 import { StatusChip, EmptyState } from '../../components/common';
 
 interface CheckInRow extends CheckIn {

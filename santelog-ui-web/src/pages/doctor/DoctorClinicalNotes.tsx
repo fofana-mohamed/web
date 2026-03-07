@@ -7,8 +7,8 @@ import {
 import { Add } from '@mui/icons-material';
 import { useAuth } from '../../context/AuthContext';
 import { ClinicalNote, Patient } from '../../models';
-import { getNotesByDoctor, createNote, signNote } from '../../mocks/services/clinicalNoteService';
-import { getAllPatients } from '../../mocks/services/patientService';
+import { getNotesByDoctor, createNote, signNote } from '../../services/clinicalNoteService';
+import { getAllPatients } from '../../services/patientService';
 import { EmptyState } from '../../components/common';
 
 const DoctorClinicalNotes: React.FC = () => {
