@@ -28,6 +28,8 @@ tags:
     description: Front desk check-in workflow
   - name: Invoices
     description: Billing and payments
+  - name: Calendar
+    description: Calendar entries and provider availability
 
 paths:
   # ── Users ──────────────────────────────────────────────
@@ -616,6 +618,89 @@ paths:
                     type: number
                     format: double
 
+  # ── Calendar ───────────────────────────────────────────
+  /calendar/entries:
+    get:
+      tags: [Calendar]
+      operationId: getCalendarEntries
+      summary: Get calendar entries filtered by provider and date range
+      parameters:
+        - name: providerId
+          in: query
+          schema:
+            type: string
+        - name: startDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: List of calendar entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CalendarEntry'
+    post:
+      tags: [Calendar]
+      operationId: createCalendarEntry
+      summary: Create a new calendar entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalendarEntryCreate'
+      responses:
+        '201':
+          description: Calendar entry created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalendarEntry'
+
+  /calendar/entries/{id}:
+    delete:
+      tags: [Calendar]
+      operationId: deleteCalendarEntry
+      summary: Delete a calendar entry
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          description: Entry deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /calendar/availability:
+    get:
+      tags: [Calendar]
+      operationId: getProviderAvailability
+      summary: Get provider availability for a date
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Provider availability
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProviderAvailability'
+
 # ═══════════════════════════════════════════════════════════
 # Components
 # ═══════════════════════════════════════════════════════════
@@ -675,6 +760,10 @@ components:
     ClinicalNoteType:
       type: string
       enum: [soap, progress, procedure]
+
+    CalendarEntryType:
+      type: string
+      enum: [appointment, block, meeting, personal, break]
 
     # ── Common ─────────────────────────────────────────────
     Address:
@@ -1218,3 +1307,68 @@ components:
       properties:
         paymentMethod:
           type: string
+
+    # ── Calendar ──────────────────────────────────────────
+    CalendarEntry:
+      type: object
+      required: [id, providerId, date, startTime, endTime, entryType, title]
+      properties:
+        id:
+          type: string
+        providerId:
+          type: string
+        date:
+          type: string
+          format: date
+        startTime:
+          type: string
+        endTime:
+          type: string
+        entryType:
+          $ref: '#/components/schemas/CalendarEntryType'
+        title:
+          type: string
+        description:
+          type: string
+        appointmentId:
+          type: string
+
+    CalendarEntryCreate:
+      type: object
+      required: [providerId, date, startTime, endTime, entryType, title]
+      properties:
+        providerId:
+          type: string
+        date:
+          type: string
+          format: date
+        startTime:
+          type: string
+        endTime:
+          type: string
+        entryType:
+          $ref: '#/components/schemas/CalendarEntryType'
+        title:
+          type: string
+        description:
+          type: string
+        appointmentId:
+          type: string
+
+    ProviderAvailability:
+      type: object
+      required: [providerId, providerName, specialty, date, busySlots]
+      properties:
+        providerId:
+          type: string
+        providerName:
+          type: string
+        specialty:
+          type: string
+        date:
+          type: string
+          format: date
+        busySlots:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeSlot'

@@ -7,3 +7,4 @@ export * from './prescriptionService';
 export * from './clinicalNoteService';
 export * from './checkinService';
 export * from './paymentService';
+export * from './calendarService';

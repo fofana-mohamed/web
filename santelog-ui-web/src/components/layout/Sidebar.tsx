@@ -49,6 +49,7 @@ const navByRole: Record<Role, NavItem[]> = {
   doctor: [
     { label: 'Dashboard', path: '/doctor/dashboard', icon: <Dashboard /> },
     { label: 'Schedule', path: '/doctor/schedule', icon: <Schedule /> },
+    { label: 'Calendar', path: '/doctor/calendar', icon: <CalendarMonth /> },
     { label: 'Patients', path: '/doctor/patients', icon: <People /> },
     { label: 'Clinical Notes', path: '/doctor/notes', icon: <NoteAlt /> },
     { label: 'Messages', path: '/doctor/messages', icon: <Message /> },
@@ -57,6 +58,7 @@ const navByRole: Record<Role, NavItem[]> = {
     { label: 'Dashboard', path: '/frontdesk/dashboard', icon: <Dashboard /> },
     { label: 'Check-In', path: '/frontdesk/checkin', icon: <HowToReg /> },
     { label: 'Scheduling', path: '/frontdesk/scheduling', icon: <EventNote /> },
+    { label: 'Calendar', path: '/frontdesk/calendar', icon: <CalendarMonth /> },
     { label: 'Patient Lookup', path: '/frontdesk/lookup', icon: <Search /> },
     { label: 'Registration', path: '/frontdesk/register', icon: <PersonAdd /> },
   ],

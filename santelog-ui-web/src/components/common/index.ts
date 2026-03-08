@@ -7,3 +7,6 @@ export { default as ConversationThread } from './ConversationThread';
 export { default as EmptyState } from './EmptyState';
 export { default as PrescriptionQRDialog } from './PrescriptionQRDialog';
 export { default as PaymentConfirmDialog } from './PaymentConfirmDialog';
+export { default as ErrorBoundary } from './ErrorBoundary';
+export { default as WeeklyCalendarView } from './WeeklyCalendarView';
+export { default as NewCalendarEntryDialog } from './NewCalendarEntryDialog';

@@ -4,10 +4,11 @@ import {
   FormControl, InputLabel, Select, MenuItem, CircularProgress,
   Snackbar, Alert, Paper,
 } from '@mui/material';
-import { Patient, Appointment, User } from '../../models';
+import { Patient, Appointment, User, ProviderAvailability } from '../../models';
 import { getAllPatients } from '../../services/patientService';
 import { createAppointment, getAppointmentsByDate } from '../../services/appointmentService';
 import { getUsersByRole } from '../../services/userService';
+import { getProviderAvailability } from '../../services/calendarService';
 import { AppointmentCard } from '../../components/common';
 
 const FrontDeskScheduling: React.FC = () => {
@@ -17,6 +18,7 @@ const FrontDeskScheduling: React.FC = () => {
   const [dayAppointments, setDayAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
   const [snackbar, setSnackbar] = useState(false);
+  const [availability, setAvailability] = useState<ProviderAvailability[]>([]);
   const [form, setForm] = useState({
     patientId: '',
     doctorId: '',
@@ -36,6 +38,12 @@ const FrontDeskScheduling: React.FC = () => {
       setLoading(false);
     });
   }, [selectedDate]);
+
+  useEffect(() => {
+    if (form.date) {
+      getProviderAvailability(form.date).then(setAvailability);
+    }
+  }, [form.date]);
 
   const handleDateChange = (date: string) => {
     setSelectedDate(date);
@@ -93,6 +101,40 @@ const FrontDeskScheduling: React.FC = () => {
                   </Select>
                 </FormControl>
                 <TextField label="Date" type="date" fullWidth value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} InputLabelProps={{ shrink: true }} />
+                {availability.length > 0 && (
+                  <Box sx={{ bgcolor: 'grey.50', borderRadius: 2, p: 1.5 }}>
+                    <Typography variant="caption" fontWeight={600} sx={{ mb: 0.5, display: 'block' }}>
+                      Provider Availability — {new Date(form.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                    </Typography>
+                    {availability.map((pa) => (
+                      <Box
+                        key={pa.providerId}
+                        onClick={() => setForm({ ...form, doctorId: pa.providerId })}
+                        sx={{
+                          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                          p: 1, borderRadius: 1, cursor: 'pointer', mb: 0.5,
+                          bgcolor: form.doctorId === pa.providerId ? 'primary.50' : 'background.paper',
+                          border: 1, borderColor: form.doctorId === pa.providerId ? 'primary.main' : 'divider',
+                          '&:hover': { borderColor: 'primary.light' },
+                        }}
+                      >
+                        <Box>
+                          <Typography variant="body2" fontWeight={600}>{pa.providerName}</Typography>
+                          <Typography variant="caption" color="text.secondary">{pa.specialty}</Typography>
+                        </Box>
+                        <Box sx={{ textAlign: 'right' }}>
+                          {pa.busySlots.length === 0 ? (
+                            <Typography variant="caption" color="success.main">Fully available</Typography>
+                          ) : (
+                            <Typography variant="caption" color="text.secondary">
+                              Busy: {pa.busySlots.map((s) => `${s.start}-${s.end}`).join(', ')}
+                            </Typography>
+                          )}
+                        </Box>
+                      </Box>
+                    ))}
+                  </Box>
+                )}
                 <Box sx={{ display: 'flex', gap: 2 }}>
                   <TextField label="Start" type="time" fullWidth value={form.startTime} onChange={(e) => setForm({ ...form, startTime: e.target.value })} InputLabelProps={{ shrink: true }} />
                   <TextField label="End" type="time" fullWidth value={form.endTime} onChange={(e) => setForm({ ...form, endTime: e.target.value })} InputLabelProps={{ shrink: true }} />

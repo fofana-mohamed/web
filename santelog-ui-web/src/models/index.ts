@@ -8,3 +8,4 @@ export * from './prescription';
 export * from './clinicalNote';
 export * from './checkin';
 export * from './payment';
+export * from './calendarEntry';

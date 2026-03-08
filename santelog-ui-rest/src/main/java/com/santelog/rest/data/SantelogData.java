@@ -685,6 +685,63 @@ public class SantelogData {
     ));
 
     // ──────────────────────────────────────────────
+    // CALENDAR ENTRIES (non-appointment blocks)
+    // ──────────────────────────────────────────────
+    public static final List<CalendarEntry> calendarEntries = new ArrayList<>(List.of(
+        new CalendarEntry()
+            .id("cal-1")
+            .providerId("usr-d1")
+            .date(LocalDate.of(2026, 3, 2))
+            .startTime("12:00")
+            .endTime("13:00")
+            .entryType(CalendarEntryType.BREAK)
+            .title("Lunch Break"),
+        new CalendarEntry()
+            .id("cal-2")
+            .providerId("usr-d1")
+            .date(LocalDate.of(2026, 3, 3))
+            .startTime("08:00")
+            .endTime("09:00")
+            .entryType(CalendarEntryType.MEETING)
+            .title("Staff Meeting")
+            .description("Weekly department standup"),
+        new CalendarEntry()
+            .id("cal-3")
+            .providerId("usr-d2")
+            .date(LocalDate.of(2026, 3, 2))
+            .startTime("14:00")
+            .endTime("15:00")
+            .entryType(CalendarEntryType.BLOCK)
+            .title("Admin Block")
+            .description("Chart review and documentation"),
+        new CalendarEntry()
+            .id("cal-4")
+            .providerId("usr-d2")
+            .date(LocalDate.of(2026, 3, 4))
+            .startTime("14:00")
+            .endTime("16:00")
+            .entryType(CalendarEntryType.PERSONAL)
+            .title("Personal Time"),
+        new CalendarEntry()
+            .id("cal-5")
+            .providerId("usr-d1")
+            .date(LocalDate.of(2026, 3, 5))
+            .startTime("08:00")
+            .endTime("08:30")
+            .entryType(CalendarEntryType.MEETING)
+            .title("Case Conference")
+            .description("Multi-disciplinary case review"),
+        new CalendarEntry()
+            .id("cal-6")
+            .providerId("usr-d2")
+            .date(LocalDate.of(2026, 3, 5))
+            .startTime("12:00")
+            .endTime("13:00")
+            .entryType(CalendarEntryType.BREAK)
+            .title("Lunch Break")
+    ));
+
+    // ──────────────────────────────────────────────
     // INVOICES
     // ──────────────────────────────────────────────
     public static final List<Invoice> invoices = new ArrayList<>(List.of(

@@ -4,14 +4,17 @@ import { ThemeProvider, CssBaseline } from '@mui/material';
 import theme from './theme';
 import { AuthProvider } from './context/AuthContext';
 import { AppShell, ProtectedRoute } from './components/layout';
+import { ErrorBoundary } from './components/common';
 import LoginPage from './pages/LoginPage';
+import NotFoundPage from './pages/NotFoundPage';
 import { PatientDashboard, PatientAppointments, PatientMessages, PatientMedicalRecords, PatientPrescriptions, PatientPayments, PatientProfile } from './pages/patient';
-import { DoctorDashboard, DoctorSchedule, DoctorPatientList, DoctorPatientDetail, DoctorClinicalNotes, DoctorMessages } from './pages/doctor';
-import { FrontDeskDashboard, FrontDeskCheckIn, FrontDeskScheduling, FrontDeskPatientLookup, FrontDeskPatientRegister } from './pages/frontdesk';
+import { DoctorDashboard, DoctorSchedule, DoctorPatientList, DoctorPatientDetail, DoctorClinicalNotes, DoctorMessages, DoctorCalendar } from './pages/doctor';
+import { FrontDeskDashboard, FrontDeskCheckIn, FrontDeskScheduling, FrontDeskPatientLookup, FrontDeskPatientRegister, FrontDeskCalendar } from './pages/frontdesk';
 
 const App: React.FC = () => (
   <ThemeProvider theme={theme}>
     <CssBaseline />
+    <ErrorBoundary>
     <AuthProvider>
       <BrowserRouter>
         <Routes>
@@ -34,6 +37,7 @@ const App: React.FC = () => (
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DoctorDashboard />} />
             <Route path="schedule" element={<DoctorSchedule />} />
+            <Route path="calendar" element={<DoctorCalendar />} />
             <Route path="patients" element={<DoctorPatientList />} />
             <Route path="patients/:patientId" element={<DoctorPatientDetail />} />
             <Route path="notes" element={<DoctorClinicalNotes />} />
@@ -46,14 +50,16 @@ const App: React.FC = () => (
             <Route path="dashboard" element={<FrontDeskDashboard />} />
             <Route path="checkin" element={<FrontDeskCheckIn />} />
             <Route path="scheduling" element={<FrontDeskScheduling />} />
+            <Route path="calendar" element={<FrontDeskCalendar />} />
             <Route path="lookup" element={<FrontDeskPatientLookup />} />
             <Route path="register" element={<FrontDeskPatientRegister />} />
           </Route>
 
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
+    </ErrorBoundary>
   </ThemeProvider>
 );
 
